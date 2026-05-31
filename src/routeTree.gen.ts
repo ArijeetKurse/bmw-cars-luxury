@@ -9,8 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UpcomingCarsRouteImport } from './routes/upcoming-cars'
+import { Route as SupercarsRouteImport } from './routes/supercars'
+import { Route as ServiceCostsRouteImport } from './routes/service-costs'
+import { Route as PriceRangeRouteImport } from './routes/price-range'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CarSegmentsRouteImport } from './routes/car-segments'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const UpcomingCarsRoute = UpcomingCarsRouteImport.update({
+  id: '/upcoming-cars',
+  path: '/upcoming-cars',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupercarsRoute = SupercarsRouteImport.update({
+  id: '/supercars',
+  path: '/supercars',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceCostsRoute = ServiceCostsRouteImport.update({
+  id: '/service-costs',
+  path: '/service-costs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PriceRangeRoute = PriceRangeRouteImport.update({
+  id: '/price-range',
+  path: '/price-range',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarSegmentsRoute = CarSegmentsRouteImport.update({
+  id: '/car-segments',
+  path: '/car-segments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +61,130 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/car-segments': typeof CarSegmentsRoute
+  '/contact': typeof ContactRoute
+  '/price-range': typeof PriceRangeRoute
+  '/service-costs': typeof ServiceCostsRoute
+  '/supercars': typeof SupercarsRoute
+  '/upcoming-cars': typeof UpcomingCarsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/car-segments': typeof CarSegmentsRoute
+  '/contact': typeof ContactRoute
+  '/price-range': typeof PriceRangeRoute
+  '/service-costs': typeof ServiceCostsRoute
+  '/supercars': typeof SupercarsRoute
+  '/upcoming-cars': typeof UpcomingCarsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/car-segments': typeof CarSegmentsRoute
+  '/contact': typeof ContactRoute
+  '/price-range': typeof PriceRangeRoute
+  '/service-costs': typeof ServiceCostsRoute
+  '/supercars': typeof SupercarsRoute
+  '/upcoming-cars': typeof UpcomingCarsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/car-segments'
+    | '/contact'
+    | '/price-range'
+    | '/service-costs'
+    | '/supercars'
+    | '/upcoming-cars'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/car-segments'
+    | '/contact'
+    | '/price-range'
+    | '/service-costs'
+    | '/supercars'
+    | '/upcoming-cars'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/car-segments'
+    | '/contact'
+    | '/price-range'
+    | '/service-costs'
+    | '/supercars'
+    | '/upcoming-cars'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  CarSegmentsRoute: typeof CarSegmentsRoute
+  ContactRoute: typeof ContactRoute
+  PriceRangeRoute: typeof PriceRangeRoute
+  ServiceCostsRoute: typeof ServiceCostsRoute
+  SupercarsRoute: typeof SupercarsRoute
+  UpcomingCarsRoute: typeof UpcomingCarsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/upcoming-cars': {
+      id: '/upcoming-cars'
+      path: '/upcoming-cars'
+      fullPath: '/upcoming-cars'
+      preLoaderRoute: typeof UpcomingCarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supercars': {
+      id: '/supercars'
+      path: '/supercars'
+      fullPath: '/supercars'
+      preLoaderRoute: typeof SupercarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-costs': {
+      id: '/service-costs'
+      path: '/service-costs'
+      fullPath: '/service-costs'
+      preLoaderRoute: typeof ServiceCostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/price-range': {
+      id: '/price-range'
+      path: '/price-range'
+      fullPath: '/price-range'
+      preLoaderRoute: typeof PriceRangeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/car-segments': {
+      id: '/car-segments'
+      path: '/car-segments'
+      fullPath: '/car-segments'
+      preLoaderRoute: typeof CarSegmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +197,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  CarSegmentsRoute: CarSegmentsRoute,
+  ContactRoute: ContactRoute,
+  PriceRangeRoute: PriceRangeRoute,
+  ServiceCostsRoute: ServiceCostsRoute,
+  SupercarsRoute: SupercarsRoute,
+  UpcomingCarsRoute: UpcomingCarsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
