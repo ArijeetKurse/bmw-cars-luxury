@@ -15,5 +15,8 @@ export default defineConfig({
   // Override the default Cloudflare preset so Nitro builds for Vercel serverless functions.
   nitro: {
     preset: "vercel",
+    output: {
+      dir: ".vercel/output",
+    },
   },
 });
