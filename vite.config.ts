@@ -12,4 +12,11 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Override the default Cloudflare preset so Nitro builds for Vercel serverless functions.
+  nitro: {
+    preset: "vercel",
+    output: {
+      dir: ".vercel/output",
+    },
+  },
 });
